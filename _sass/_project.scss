@@ -17,7 +17,43 @@ $text-secondary: #bfc5d2;
 $border: #2b3446;
 $shadow: 0 10px 30px rgba(0,0,0,.35);
 
+.journey-card h3,
+.journey-card p,
+.journey-card small {
 
+    color: inherit;
+}
+
+.journey-card {
+
+    display: block;
+
+    background: #151922;
+    border-radius: 14px;
+    border: 1px solid $border;
+    padding: 18px;
+
+    text-decoration: none;
+    color: inherit;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.journey-card:hover {
+
+    transform: translateY(-4px);
+
+    border-color: $accent-light;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+}
+
+.journey-card h3 {
+    color: $text-primary;
+}
 
 .project-page {
 
@@ -514,3 +550,81 @@ $shadow: 0 10px 30px rgba(0,0,0,.35);
     display: block;
 
 }
+/* Section index and complete technical writeups. */
+.project-page,
+.project-page section {
+    box-sizing: border-box;
+    min-width: 0;
+}
+.project-contents ul { padding-left: 1.4rem; margin: 0; }
+.project-contents li { margin: .65rem 0; line-height: 1.7; color: $text-secondary; }
+.project-contents a { color: $accent-light; font-weight: 600; }
+.project-contents a:hover { text-decoration: underline; }
+.project-page a:focus-visible { outline: 2px solid $accent-light; outline-offset: 4px; }
+.project-details { overflow-wrap: anywhere; }
+.project-details h2 { margin-top: 3.5rem; scroll-margin-top: 2rem; }
+.project-details h2:first-child { margin-top: 0; }
+.project-details img { max-width: 100%; height: auto; border-radius: 10px; margin: 1.5rem auto; display: block; }
+.project-details li { color: $text-secondary; line-height: 1.8; margin-bottom: .4rem; }
+.project-details figcaption { color: $text-secondary; font-size: .85rem; text-align: center; margin: .75rem 0 2rem; }
+.project-details mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding-bottom: .5rem; }
+@media (max-width: 760px) {
+    .project-page { width: 94%; }
+    .project-page section { padding: 20px; margin-bottom: 28px; }
+    .project-hero { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
+    .hero-text h1 { font-size: 1.8rem; }
+    .project-details .two-images { display: grid; grid-template-columns: 1fr; }
+    .project-details img[style] { width: 100% !important; }
+}
+
+/* Compact overview: facts and tools share one block. */
+.project-page .project-metadata { padding: 22px 28px; }
+.metadata-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin: 0; }
+.metadata-grid dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: $accent-light; margin-bottom: 6px; }
+.metadata-grid dt i { margin-right: 5px; }
+.metadata-grid dd { font-size: .88rem; margin: 0; line-height: 1.5; }
+.compact-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid $border; padding-top: 16px; margin-top: 18px; }
+.tools-label { font-size: .78rem; color: $accent-light; margin-right: 6px; }
+.tool-chip { padding: 4px 9px; background: #151922; border-radius: 6px; font-size: .78rem; }
+.tool-chip i { color: $accent-light; }
+.project-overview .contributions ul { list-style: disc; padding-left: 1.25rem; }
+.project-overview .contributions li { padding: 5px 0; border: 0; line-height: 1.65; }
+.project-overview .contributions a { color: $text-secondary; text-decoration-color: $accent; text-underline-offset: 3px; }
+.project-overview .contributions a:hover { color: $accent-light; }
+.project-page .details-hint { font-size: .85rem; }
+.project-page .journey { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.journey-card h3 { font-size: 1rem; margin: 10px 0; }
+.journey-card p { font-size: .82rem; line-height: 1.6; }
+.journey-card small { font-size: .72rem; color: $accent-light; }
+.journey-card img { height: 100px; margin-bottom: 14px; }
+.compact-challenge { display: grid; grid-template-columns: 1fr 1.3fr 1.5fr; gap: 22px; padding: 18px 0; border-bottom: 1px solid $border; }
+.compact-challenge:last-child { border: 0; padding-bottom: 0; }
+.compact-challenge h3 { font-size: 1rem; font-family: 'Montserrat', sans-serif; line-height: 1.5; }
+.compact-challenge i, .compact-challenge strong { color: $accent-light; }
+.compact-challenge strong { font-size: .75rem; text-transform: uppercase; }
+.compact-challenge p { font-size: .87rem; margin: 6px 0 0; }
+.project-insights li { color: $text-secondary; line-height: 1.7; margin-bottom: 8px; }
+/* Half-width technical images on desktop, with access to the original. */
+.project-details img, .project-details img[style] { width: 50% !important; max-width: 560px; }
+.project-details .two-images { width: 65%; margin: 1.5rem auto; }
+.project-details .two-images img, .project-details .two-images img[style] { width: 100% !important; }
+.project-details .technical-image-link { display: block; cursor: zoom-in; }
+.project-page .image-hint { font-size: .8rem; color: $text-secondary; }
+@media (max-width: 1000px) {
+    .metadata-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .project-overview { grid-template-columns: 1fr; gap: 22px; }
+}
+@media (max-width: 760px) {
+    .metadata-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .compact-challenge { grid-template-columns: 1fr; gap: 8px; }
+    .project-details img, .project-details img[style] { width: 100% !important; }
+    .project-details .two-images { width: 100%; }
+}
+@media (min-width: 761px) {
+    .project-page .hero-image img { max-width: 300px; max-height: 300px; object-fit: contain; }
+}
+
+/* Allow the hero text column to shrink while chips wrap into complete rows. */
+.project-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.hero-text { min-width: 0; }
+@media (max-width: 760px) { .project-hero { grid-template-columns: minmax(0, 1fr); } }

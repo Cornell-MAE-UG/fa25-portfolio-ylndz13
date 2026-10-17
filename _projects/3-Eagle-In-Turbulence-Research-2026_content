@@ -1,156 +1,148 @@
 ---
 layout: project
-
 title: Eagle in Turbulence Research
-
 subtitle: MATLAB • Wind Tunnel Testing • Statistical Analysis
-
-timeline: February 2025 - July 2026
-
+timeline: February 2025 – August 2026
 role: Student Researcher
-
 status: Completed
-
 platform: MATLAB, Dantec Hotwire Measurement Unit
-
 languages: MATLAB
-
 description: Analyzing lift distributions of eagle models in turbulence
-
-technologies: [Wind Tunnel Testing, MATLAB, Statistical Analysis]
-
+technologies:
+- icon: bi-box
+  name: Onshape
+  description: Mechanical CAD
+- icon: bi-layers
+  name: MATLAB
+  description: Data analysis and plotting
+- icon: bi-gear
+  name: Wind Tunnel
+  description: Setting up and conducting experiments with turbulence
+- icon: bi-gear
+  name: Drills
+  description: Modifying the grid to change turbulence intensity
 image: /assets/images/gem_windtunnel.JPG
-
 folder: project
-
 hero: /assets/images/gem_windtunnel.JPG
-
 in_main: true
+excerpt: Over the past summer, I worked as a student researcher at the Bewley Applied Turbulence Lab at Cornell.
+  I created 15-minute wind tunnel experiments at 80 Hz to quantify turbulence responses of eagle models, analyzing
+  lift distributions and frequency characteristics in MATLAB.
+summary: 'Over the past summer, I worked as a student researcher at the Bewley Applied Turbulence Lab at Cornell.
+  I created 15-minute wind tunnel experiments at 80 Hz to quantify turbulence responses of eagle models, analyzing
+  lift distributions and frequency characteristics in MATLAB.
 
-excerpt: Over the past summer, I worked as a student researcher at the Bewley Applied Turbulence Lab at Cornell. I created 15-minute wind tunnel experiments at 80 Hz to quantify turbulence responses of eagle models, analyzing lift distributions and frequency characteristics in MATLAB.
-
-summary: > 
-     Over the past summer, I worked as a student researcher at the Bewley Applied Turbulence Lab at Cornell. I created 15-minute wind tunnel experiments at 80 Hz to quantify turbulence responses of eagle models, analyzing lift distributions and frequency characteristics in MATLAB.
-
+  '
 tags:
-
 - Statistical Analysis
 - Test Fixture Design
 - MATLAB
 - Wind Tunnel Testing
-
-overview:
-    I investigated turbulence-induced lift responses across 13 angles of attack from -7˚ to 5˚ and 5–7 turbulence intensity conditions, identifying a nonlinear relationship between angle of attack and lift distribution skewness. Found that eagle models exhibited enhanced vertical acceleration fluctuations under turbulent flow for both symmetric and asymmetric airfoil configurations.
-
+overview: I investigated turbulence-induced lift responses across 13 angles of attack from -7˚ to 5˚ and 5–7 turbulence
+  intensity conditions, identifying a nonlinear relationship between angle of attack and lift distribution skewness.
+  Found that eagle models exhibited enhanced vertical acceleration fluctuations under turbulent flow for both symmetric
+  and asymmetric airfoil configurations.
 contributions:
-
-- Conducted 15-minute wind tunnel experiments at 80 Hz to quantify turbulence responses of eagle models, analyzing lift distributions and frequency characteristics in MATLAB.
-- Investigated turbulence-induced lift responses across 13 angles of attack from -7˚ to 5˚ and 5–7 turbulence intensity conditions, identifying a nonlinear relationship between angle of attack and lift distribution skewness.
-- Verified convergence of third-moment estimates using displacement autocorrelation and PDF-integrand analysis, establishing that 15-minute measurement windows provided sufficiently converged results.
-- Characterized turbulence intensity with single-wire hot-wire anemometers (5 µm, platinum) at 6kHz and calibrated against simultaneously collected Pitot-tube data.
-- Found that eagle models exhibited enhanced vertical acceleration fluctuations under turbulent flow for both symmetric and asymmetric airfoil configurations.
-- Conducted experimental validation of mechanical noise, EMI, mounting configuration, and other environmental/setup effects to verify that measured turbulence responses were not dominated by experimental artifacts.
-
+- text: Conducted 15-minute wind tunnel experiments at 80 Hz to quantify turbulence responses of eagle models, analyzing
+    lift distributions and frequency characteristics in MATLAB.
+  id: instrumentation
+- text: Investigated turbulence-induced lift responses across 13 angles of attack from -7˚ to 5˚ and 5–7 turbulence
+    intensity conditions, identifying a nonlinear relationship between angle of attack and lift distribution skewness.
+  id: analysis
+- text: Verified convergence of third-moment estimates using displacement autocorrelation and PDF-integrand analysis,
+    establishing that 15-minute measurement windows provided sufficiently converged results.
+  id: validation
+- text: Characterized turbulence intensity with single-wire hot-wire anemometers (5 µm, platinum) at 6kHz and calibrated
+    against simultaneously collected Pitot-tube data.
+  id: instrumentation
+- text: Found that eagle models exhibited enhanced vertical acceleration fluctuations under turbulent flow for both
+    symmetric and asymmetric airfoil configurations.
+  id: analysis
+- text: Conducted experimental validation of mechanical noise, EMI, mounting configuration, and other environmental/setup
+    effects to verify that measured turbulence responses were not dominated by experimental artifacts.
+  id: validation
 journey:
-
-- title: Test Fixure Design
+- title: Test Fixture Design
   image: /assets/images/gem_stand_cad.png
   description: Creating the test stand to hold the eagle model
   date: May 2025
-
+  target: mechanical
 - title: Electronics Bay Design
   image: /assets/images/gem_electronics.jpg
   description: Finding an effective eagle model to capture in-tunnel turbulence
   date: October 2025
-
+  target: instrumentation
 - title: Data Collection
   image: /assets/images/gem_windtunnel.JPG
-  description: Designed custom PCB.
-  date: Jan 2024
-
+  description: Collected 15-minute, 80 Hz records across angles of attack and turbulence conditions.
+  target: instrumentation
 - title: Environment Validation
   image: /assets/images/gem_on_top_of_tunnel.JPG
-  description: Developed visualization dashboard.
-  date: May 2023
-
-- title: Statical Validation
+  description: Investigated vibration, EMI, and mounting effects.
+  target: validation
+- title: Statistical Validation
   image: /assets/images/gem_validation.png
-  description: Integrated complete system.
-  date: March 2024
-
-
-
+  description: Checked third-moment convergence with autocorrelation and PDF-integrand analysis.
+  target: validation
 challenges:
-
 - icon: bi-journal-text
   title: Experimental Setup
   problem: Finding the right setup for capturing turbulence
-  solution: Calculated the characteristic length of the eagle with varying turbulence grid sizes. Determined the right wingspan of the eagle through hand calculations
-
+  solution: Calculated the characteristic length of the eagle with varying turbulence grid sizes. Determined the
+    right wingspan of the eagle through hand calculations
 - icon: bi-people
   title: Validation
   problem: Collected data was interesting, but is it trustworthy?
-  solution: Validated collected data through checking convergence in the skewness integrand's distribution. Confirmed the skewness plots through plotting the autocorrelation function
-
+  solution: Validated collected data through checking convergence in the skewness integrand's distribution. Confirmed
+    the skewness plots through plotting the autocorrelation function
 - icon: bi-search
   title: Data Analysis
-  problem: Parsing through sets with large amounts of data 
+  problem: Parsing through sets with large amounts of data
   solution: Created custom MATLAB script for automating data processing and plotting
-
-technologies:
-
-#   - icon: bi-cpu
-#     name: Arduino Mega
-#     description: Main robot controller
-
-#   - icon: bi-code-slash
-#     name: C++
-#     description: Inverse kinematics & gait control
-
-#   - icon: bi-window
-#     name: PyQt
-#     description: Robot visualization dashboard
-
-#   - icon: bi-diagram-3
-#     name: KiCad
-#     description: Custom PCB design
-
-  - icon: bi-box
-    name: Onshape
-    description: Mechanical CAD
-
-  - icon: bi-layers
-    name: MATLAB
-    description: Data analysis and plotting
-
-  - icon: bi-gear
-    name: Wind Tunnel
-    description: Setting up and conducting experiments with turbulence
-
-  - icon: bi-gear
-    name: Drills
-    description: Modifying the grid to change turbulence intensity
-
-
-#   - icon: bi-battery-charging
-#     name: Power Electronics
-#     description: Buck converters & power distribution
-
-#   - icon: bi-camera
-#     name: AprilTags
-#     description: Pose estimation
-
-gallery:
-
-- /assets/images/gem_test_stand_in_tunnel.JPG
-- /assets/images/gem_mesh.JPG
-- /assets/images/3dprinted_gears.JPG
-- /assets/images/cnc-ed_plate.JPG
-
 lessons:
-
 - Experimental results are only as good as the measurement system behind them
 - Experimental design and iteration is crucial
 - Unexpected results lead to investigation
-
+sections:
+- title: Mechanical Test Setup
+  id: mechanical
+  summary: Model sizing, test fixtures, and wind-tunnel mounting.
+- title: Instrumentation and Data Acquisition
+  id: instrumentation
+  summary: 80 Hz model measurements and 6 kHz hot-wire characterization.
+- title: Statistical Analysis
+  id: analysis
+  summary: Lift distributions, frequency characteristics, and skewness trends.
+- title: Experimental Validation
+  id: validation
+  summary: Convergence checks, vibration, EMI, and mounting effects.
 ---
+
+<h2 id="mechanical">Mechanical Test Setup</h2>
+
+At Cornell’s Bewley Applied Turbulence Lab, I investigated eagle-model responses to turbulence. I designed a test stand to support the model in the wind tunnel and developed an electronics-bay arrangement for the experiment. To select the eagle’s wingspan, I calculated its characteristic length relative to the turbulence-grid sizes. The setup was iterated to capture turbulence responses under different flow conditions.
+
+<a class="technical-image-link" href="{{ '/assets/images/gem_stand_cad.png' | relative_url }}" target="_blank" rel="noopener" aria-label="Open full-size technical image"><img src="{{ '/assets/images/gem_stand_cad.png' | relative_url }}" alt="Eagle-model test stand CAD"></a>
+<a class="technical-image-link" href="{{ '/assets/images/gem_test_stand_in_tunnel.JPG' | relative_url }}" target="_blank" rel="noopener" aria-label="Open full-size technical image"><img src="{{ '/assets/images/gem_test_stand_in_tunnel.JPG' | relative_url }}" alt="Model test stand installed in wind tunnel"></a>
+
+<h2 id="instrumentation">Instrumentation and Data Acquisition</h2>
+
+I conducted 15-minute wind-tunnel experiments sampled at 80 Hz across 13 angles of attack, from −7° to 5°, and 5–7 turbulence conditions. These records supported analysis of model lift distributions and frequency characteristics.
+
+I characterized turbulence intensity using 5 µm platinum single-wire hot-wire anemometry sampled at 6 kHz, calibrated against Pitot-tube measurements. The hot-wire characterization and the 80 Hz model-response measurements serve different purposes: describing the incoming flow and measuring the model’s response.
+
+<a class="technical-image-link" href="{{ '/assets/images/gem_electronics.jpg' | relative_url }}" target="_blank" rel="noopener" aria-label="Open full-size technical image"><img src="{{ '/assets/images/gem_electronics.jpg' | relative_url }}" alt="Eagle-model experiment electronics"></a>
+<a class="technical-image-link" href="{{ '/assets/images/gem_mesh.JPG' | relative_url }}" target="_blank" rel="noopener" aria-label="Open full-size technical image"><img src="{{ '/assets/images/gem_mesh.JPG' | relative_url }}" alt="Wind-tunnel turbulence grid"></a>
+
+<h2 id="analysis">Statistical Analysis</h2>
+
+I created MATLAB scripts to automate data processing and plotting across the experimental datasets. I analyzed lift distributions and frequency characteristics and identified a nonlinear relationship between angle of attack and lift-distribution skewness. The project also found enhanced vertical acceleration fluctuations under turbulent flow for both symmetric and asymmetric airfoil configurations.
+
+<h2 id="validation">Experimental Validation</h2>
+
+To establish whether the third-moment estimates were sufficiently converged, I examined displacement autocorrelation and the probability-density-function integrand used in the skewness analysis. These checks established that the 15-minute measurement windows provided sufficiently converged results.
+
+I also investigated mechanical vibration, electromagnetic interference, mounting configuration, and other environmental and setup effects to check that the observed turbulence responses were not dominated by experimental artifacts.
+
+<a class="technical-image-link" href="{{ '/assets/images/gem_validation.png' | relative_url }}" target="_blank" rel="noopener" aria-label="Open full-size technical image"><img src="{{ '/assets/images/gem_validation.png' | relative_url }}" alt="Statistical validation of experimental measurements"></a>
+<a class="technical-image-link" href="{{ '/assets/images/gem_on_top_of_tunnel.JPG' | relative_url }}" target="_blank" rel="noopener" aria-label="Open full-size technical image"><img src="{{ '/assets/images/gem_on_top_of_tunnel.JPG' | relative_url }}" alt="Experimental setup validation outside the test section"></a>

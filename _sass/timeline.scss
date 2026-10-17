@@ -201,7 +201,8 @@
 
 }
 
-.timeline-tags {
+.timeline-tags,
+.hero-tags {
 
     display: flex;
 
@@ -209,11 +210,25 @@
 
     gap: 8px;
 
+    align-items: flex-start;
+    min-width: 0;
+
     margin-top: 18px;
 
 }
 
 .timeline-tag {
+
+    display: block;
+    flex: 0 0 auto;
+    width: max-content;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    line-height: 1.5;
 
     padding: 2px 8px;
 

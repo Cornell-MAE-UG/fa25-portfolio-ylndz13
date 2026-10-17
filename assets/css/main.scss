@@ -119,3 +119,41 @@ figcaption {
 body {
     background: #060913;
 }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.page-content { flex: 1; min-width: 0; }
+footer.footer { background: #111f35; border-top: 1px solid #2b3446; padding: 16px; color: #bfc5d2; }
+footer.footer .container { padding: 0; }
+a { color: #8fb2e6; }
+.home-page header { margin-bottom: 0; }
+.home-page .page-content { display: flex; align-items: center; }
+.home-page footer { margin-top: 0; }
+.home-intro { max-width: 1080px; width: 90%; margin: 28px auto; display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: center; }
+.home-portrait { width: 220px; max-height: 320px; object-fit: cover; border-radius: 20px; }
+.home-intro h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 4vw, 3rem); margin: 10px 0 18px; }
+.home-intro p { color: #bfc5d2; font-size: .95rem; line-height: 1.75; margin-bottom: 14px; }
+.home-intro .home-eyebrow { color: #8fb2e6; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
+.home-intro .home-availability { font-size: .82rem; }
+.home-actions, .resume-actions { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-top: 24px; font-size: .9rem; }
+.portfolio-button { display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px; background: #213b61; color: #fff; border: 1px solid #5c7ba7; border-radius: 8px; text-decoration: none; }
+.portfolio-button:hover { background: #2d4e7c; color: #fff; }
+.resume-page { width: 90%; max-width: 1060px; margin: 10px auto 50px; }
+.resume-page h1, .resume-page h2 { font-family: 'Montserrat', sans-serif; }
+.resume-page p, .resume-page li, .resume-page dd { color: #bfc5d2; }
+.resume-preview { width: 100%; height: 850px; height: min(850px, 85vh); margin: 28px 0; background: #151922; border: 1px solid #2b3446; border-radius: 12px; }
+.resume-summary { max-width: 850px; }
+.resume-summary h2 { font-size: 1.35rem; margin: 32px 0 16px; color: #8fb2e6; }
+.resume-summary li { margin-bottom: 18px; }
+.resume-summary dt { color: #8fb2e6; }
+@media (max-width: 760px) {
+  .navbar-brand { font-size: 1rem; white-space: normal; max-width: 75%; }
+  .home-intro { grid-template-columns: 1fr; gap: 24px; margin: 24px auto; }
+  .home-portrait { width: 140px; max-height: 180px; }
+  .home-actions { gap: 16px; }
+  .resume-preview { height: 65vh; }
+}
+@media (min-width: 761px) and (max-height: 750px) {
+  .home-intro { gap: 32px; margin: 16px auto; }
+  .home-portrait { max-height: 230px; }
+  .home-intro p { font-size: .86rem; margin-bottom: 10px; }
+  .home-intro h1 { font-size: 2.2rem; }
+}
