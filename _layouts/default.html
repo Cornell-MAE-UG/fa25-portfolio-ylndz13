@@ -29,6 +29,11 @@
             <li class="nav-item">
               <a class="nav-link {% if page.url == '/cv/' %}active{% endif %}" href="{{ "/cv/" | relative_url }}">Resume</a>
             </li>
+            {% if site.show_coursework %}
+            <li class="nav-item">
+              <a class="nav-link {% if page.url == '/coursework/' or page.coursework %}active{% endif %}" {% if page.url == '/coursework/' %}aria-current="page"{% endif %} href="{{ '/coursework/' | relative_url }}">Coursework</a>
+            </li>
+            {% endif %}
           </ul>
         </div>
       </div>

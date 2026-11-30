@@ -1,5 +1,11 @@
 ---
 layout: project
+coursework: true
+coursework_order: 5
+course: MAE 2250 · Spring 2026
+coursework_title: Client Report and Testing
+coursework_summary: Documenting the design, prototype testing, and recommendations for the client.
+coursework_image: /assets/images/2250_prototype_close.png
 title: MAE 2250 Client Report
 description: Solving the Spotted Lantern Fly Problem
 permalink: /projects/MAE2250/client-report/

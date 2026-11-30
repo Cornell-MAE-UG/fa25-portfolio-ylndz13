@@ -1,5 +1,11 @@
 ---
 layout: project
+coursework: true
+coursework_order: 4
+course: MAE 2250 · Spring 2026
+coursework_title: Functional Prototype
+coursework_summary: Developing and building the first prototype of the Lanternfly Terminator.
+coursework_image: /assets/images/2250_first_prototype_cad.png
 title: MAE 2250 First Prototype
 description: Solving the Spotted Lantern Fly Problem
 permalink: /projects/MAE2250/functional-prototype/

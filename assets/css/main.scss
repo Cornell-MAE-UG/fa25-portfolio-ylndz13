@@ -157,3 +157,36 @@ a { color: #8fb2e6; }
   .home-intro p { font-size: .86rem; margin-bottom: 10px; }
   .home-intro h1 { font-size: 2.2rem; }
 }
+
+/* Coursework: two square project tiles per row on desktop. */
+.coursework-page { width: 90%; max-width: 1000px; margin: 20px auto 64px; }
+.coursework-heading { max-width: 650px; margin-bottom: 32px; }
+.coursework-heading h1 { font-family: 'Montserrat', sans-serif; margin-bottom: 16px; }
+.coursework-heading p { color: #bfc5d2; }
+.coursework-heading .coursework-eyebrow { color: #8fb2e6; text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; }
+.coursework-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.coursework-tile { display: flex; flex-direction: column; aspect-ratio: 1 / 1; min-width: 0; overflow: hidden; border: 1px solid #2b3446; border-radius: 18px; background: #1b1e24; color: #fff; text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+.coursework-tile:hover { transform: translateY(-4px); border-color: #8fb2e6; color: #fff; }
+.coursework-tile:focus-visible { outline: 3px solid #8fb2e6; outline-offset: 5px; }
+.coursework-tile > img { width: 100%; height: 47%; min-height: 0; object-fit: contain; background: #111827; padding: 12px; }
+.coursework-tile-content { padding: 22px; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.coursework-course { color: #8fb2e6; font-size: .72rem; letter-spacing: .04em; }
+.coursework-tile h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.05rem, 2vw, 1.45rem); line-height: 1.35; margin: 8px 0; }
+.coursework-tile p { color: #bfc5d2; font-size: .85rem; line-height: 1.6; margin-bottom: 12px; }
+.coursework-read { color: #8fb2e6; font-size: .8rem; margin-top: auto; }
+@media (min-width: 641px) and (max-width: 850px) {
+  .coursework-tile-content { padding: 16px; }
+  .coursework-tile > img { height: 38%; }
+  .coursework-tile p { font-size: .78rem; }
+}
+@media (max-width: 640px) {
+  .coursework-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .coursework-tile-content { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .coursework-tile { transition: none; } .coursework-tile:hover { transform: none; } }
+@media (max-width: 400px) {
+  .coursework-tile > img { height: 38%; }
+  .coursework-tile-content { padding: 14px; }
+  .coursework-tile h2 { font-size: 1rem; }
+  .coursework-tile p { font-size: .78rem; line-height: 1.45; }
+}

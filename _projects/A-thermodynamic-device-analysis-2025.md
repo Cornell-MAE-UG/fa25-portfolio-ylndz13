@@ -1,13 +1,20 @@
 ---
-published: false
+published: true
 layout: project
+coursework: true
+coursework_order: 6
+course: MAE 2210 · Fall 2025
+coursework_title: Thermodynamics — Device Analysis
+coursework_summary: Analyzing parallel-flow and counter-flow heat exchangers using energy and entropy balances.
+coursework_image: /assets/images/ENGRD-2210-Heat-Exchanger-Device-Analysis.png
+summary: Heat exchanger experiments and control-volume analysis of energy transfer and entropy changes.
 title: MAE 2210 Thermodynamics -- Device Analysis (FA 2025)
 description: Heat Exchanger
-technologies: [Thermodynamics - Control Volme Analysis]
+technologies: [Thermodynamics - Control Volume Analysis]
 image: /assets/images/ENGRD-2210-Heat-Exchanger-Device-Analysis.png
 # image width: 100%
 folder: project
-in_main: true
+in_main: false
 ---
 <style>
 h5 {

@@ -1,5 +1,11 @@
 ---
 layout: project
+coursework: true
+coursework_order: 3
+course: MAE 2250 · Spring 2026
+coursework_title: Client Brief and Concept
+coursework_summary: Defining the spotted lanternfly problem, client needs, and an initial design concept.
+coursework_image: /assets/images/inspo_fly_trap.png
 title: MAE 2250 Client Outline
 description: Dealing with Spotted Lantern Flies
 permalink: /projects/MAE2250/client-outline/

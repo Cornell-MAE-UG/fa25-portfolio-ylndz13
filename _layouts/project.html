@@ -4,7 +4,11 @@ layout: default
 <div class="project-page">
   <section class="project-hero">
     <div class="hero-text">
+      {% if page.coursework %}
+      <a class="back-link" href="{{ '/coursework/' | relative_url }}"><i class="bi bi-chevron-left" aria-hidden="true"></i> Back to Coursework</a>
+      {% else %}
       <a class="back-link" href="{{ '/projects/' | relative_url }}"><i class="bi bi-chevron-left" aria-hidden="true"></i> Back to Projects</a>
+      {% endif %}
       <h1>{{ page.title }}</h1>
       <p class="hero-summary">{{ page.summary | default: page.excerpt }}</p>
       <div class="hero-tags">{% for tag in page.tags %}<span class="timeline-tag">{{ tag }}</span>{% endfor %}</div>

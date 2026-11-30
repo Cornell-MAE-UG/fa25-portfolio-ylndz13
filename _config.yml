@@ -15,6 +15,9 @@ name                     : Yolanda Zhou
 description              : Yolanda Zhou - Projects and CV 
 baseurl                  : "/fa25-portfolio-ylndz13" # Set this to your repo name 
 
+# Show or hide the Coursework navigation tab (pages remain accessible by URL).
+show_coursework: true
+
 # Theme and Style
 theme: jekyll-theme-minimal
 color_scheme: dark # light/default, dark, or aqua

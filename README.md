@@ -230,3 +230,27 @@ For example, change the text width by changing the `max-width` of `.container`:
   max-width: 1000px;
 }
 ```
+
+### Coursework tab
+
+The Coursework page uses a two-column grid of square tiles (one column on phones).
+
+- Show the navigation tab: set `show_coursework: true` in `_config.yml`.
+- Hide the navigation tab: set `show_coursework: false`.
+- Restart `bundle exec jekyll serve` after changing `_config.yml`, or rebuild/redeploy the site.
+
+This hides the navigation link only; existing coursework URLs remain accessible.
+To unpublish a particular project, use `published: false` in that project's front matter.
+
+To add a tile, add these fields to a project in `_projects/`:
+
+```yaml
+coursework: true
+coursework_order: 4
+course: Course number · Semester
+coursework_title: Short project title
+coursework_summary: A brief description of the project.
+coursework_image: /assets/images/your-image.png
+```
+
+Set `coursework: false` to remove a tile from the Coursework grid without unpublishing its project page.

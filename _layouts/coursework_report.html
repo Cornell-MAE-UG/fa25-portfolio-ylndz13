@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<div class="project-page">
+  <section>
+    <a class="back-link" href="{{ '/coursework/' | relative_url }}"><i class="bi bi-chevron-left" aria-hidden="true"></i> Back to Coursework</a>
+    <h1>{{ page.title }}</h1>
+    {% if page.status %}<p>{{ page.status }}</p>{% endif %}
+    <div class="project-details">{{ content }}</div>
+  </section>
+</div>
