@@ -562,6 +562,44 @@ $shadow: 0 10px 30px rgba(0,0,0,.35);
 .project-contents a:hover { text-decoration: underline; }
 .project-page a:focus-visible { outline: 2px solid $accent-light; outline-offset: 4px; }
 .project-details { overflow-wrap: anywhere; }
+.project-details .report-table {
+    max-width: 100%;
+    margin: 1.25rem auto 1.75rem;
+    overflow-x: auto;
+}
+
+.project-details .report-table table {
+    width: 100%;
+    max-width: 38rem;
+    margin: 0 auto;
+    border-collapse: collapse;
+    font-size: .95rem;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+}
+
+.project-details .report-table-wide table {
+    min-width: 38rem;
+    max-width: 64rem;
+}
+
+.project-details .report-table th,
+.project-details .report-table td {
+    padding: .65rem .9rem;
+    border: 1px solid #465366;
+    vertical-align: top;
+    text-align: left;
+}
+
+.project-details .report-table th {
+    background: #213047;
+    color: #fff;
+}
+
+.project-details .report-table tbody tr:nth-child(even) {
+    background: rgba(143, 178, 230, .06);
+}
+
 .project-details h2 { margin-top: 3.5rem; scroll-margin-top: 2rem; }
 .project-details h2:first-child { margin-top: 0; }
 .project-details img { max-width: 100%; height: auto; border-radius: 10px; margin: 1.5rem auto; display: block; }
