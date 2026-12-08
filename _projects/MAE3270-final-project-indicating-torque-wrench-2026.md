@@ -43,7 +43,7 @@ I modeled the handle as a uniform rectangular cantilever, with x measured from t
 
 ### Bending moment and stress
 
-A tip force $$P$$ produces the rated torque $$T$$ over the moment arm $$L$$. The bending moment reaches its maximum at the drive, where $$x=0$$.
+A force $$P$$ at the end of the beam produces the rated torque $$T$$ over the moment arm $$L$$. The bending moment reaches its maximum at the drive, where $$x=0$$.
 
 $$
 \begin{aligned}
@@ -116,6 +116,10 @@ The selected configuration is 22.00 in long with a 0.45 × 1.10 in handle sectio
 
 #### 5.1.1 Results
 
+![Baseline ANSYS setup showing a fixed drive and a 37.5 lbf transverse force at the handle tip]({{ '/assets/images/mae3270/baseline-ansys-setup.png' | relative_url }})
+
+*Baseline ANSYS boundary conditions. A marks the fixed support at the drive and B marks the 37.5 lbf transverse tip load. This force corresponds to 600 lbf·in using the nominal 16.00 in moment arm.*
+
 <div class="report-table report-table-wide" markdown="1" role="region" aria-label="Baseline results" tabindex="0">
 
 | Method | Maximum longitudinal normal stress | Load-point deflection |
@@ -179,9 +183,11 @@ The script also uses a 150 ksi fatigue stress amplitude at 100,000 fully reverse
 
 ##### 3. FEM loading and boundary conditions
 
-The ANSYS model tree shows a Fixed Support and a Force. The schematic shows the intended cantilever setup with the drive held fixed and a transverse force applied at the handle end in the in-plane direction P shown in Section 2. The MATLAB equivalent force is 27.27 lbf based on 600 lbf·in and a nominal 22 in moment arm. The ANSYS result exports show the support and force entries. The exact selected faces, force value and effective moment arm require the ANSYS setup file to confirm.
+The optimized ANSYS setup uses a fixed support at the drive and a transverse force at the tip in the direction P shown in Section 2. The setup displays 27.3 lbf, consistent with the MATLAB equivalent force of 27.27 lbf at 600 lbf·in using a nominal 22.00 in moment arm. The exact selected faces and the effective drive-to-load moment arm require confirmation in the ANSYS model.
 
-![FEM loading schematic showing a fixed support at the drive and a transverse force at the handle tip]({{ '/assets/images/mae3270/optimized-fem-setup.png' | relative_url }})
+![Optimized ANSYS setup showing a fixed drive and a 27.3 lbf transverse force at the handle tip]({{ '/assets/images/mae3270/optimized-ansys-setup.png' | relative_url }})
+
+*Optimized ANSYS boundary conditions. A marks the fixed support at the drive and B marks the 27.3 lbf transverse tip load.*
 
 ##### 4. FEM normal stress contour
 
