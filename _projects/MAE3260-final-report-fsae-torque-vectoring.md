@@ -1,12 +1,12 @@
 ---
 layout: coursework_report
 published: true
-title: "MAE 3260 Final Report: FSAE Torque Vectoring"
+title: "MAE 3260 Final Report: Simplified FSAE Torque Vectoring"
 permalink: /coursework/mae3260-final-report/
 coursework: true
 coursework_order: 1
 course: MAE 3260 · Fall 2026
-coursework_title: "MAE3260 Final Project: FSAE Torque Vectoring"
+coursework_title: "MAE3260 Final Project: Simplified FSAE Torque Vectoring"
 coursework_summary: Yaw-rate control for an electric Formula SAE race car.
 coursework_image: /assets/mae3260/fsae-ev-thumbnail.jpg
 in_main: false
