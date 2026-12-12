@@ -14,7 +14,7 @@ p.KIC = 24.2e3; % fracture toughness (psi sqrt(in))
 p.a = 0.04;     % crack depth [in]
 p.F = 1.1;      % Approximate geometry factor; update for a/h
 p.N = 1e5;      % numbers of cycles
-p.sf = 150e3;   % Granta strength at N cycles, R=-1; update together
+p.sf = 30e3;   % Approx. lower edge of Granta 7075-T6 curve [psi] at 1e5 cycles, R=-1
 p.rho = 0.1;    % Material density [lbm/in^3]
 p.cost = 6;     % Cost [$/lbm]
 p.recyclable = 'yes';
@@ -28,7 +28,9 @@ p.delta_min = 1.0; % Minimum required deflection [in]
 p.make_plots = true;
 
 %% Section properties and limits
-assert(all([p.L p.h p.b p.E p.su p.KIC p.a p.F p.sf p.X0 p.XK p.Xs]>0));
+assert(all([p.L p.h p.b p.E p.su p.KIC p.a p.F p.X0 p.XK p.Xs]>0));
+has_fatigue_data = ~isnan(p.sf);
+assert(~has_fatigue_data || (isfinite(p.sf) && p.sf > 0));
 assert(p.a < p.h,'Crack depth must be less than h.');
 A = p.b*p.h;
 I_z = p.b*p.h^3/12;
@@ -37,8 +39,12 @@ alpha = p.a/p.h;
 T_strength = p.su*S_z/p.X0;
 T_fracture = p.KIC*S_z/(p.XK*p.F*sqrt(pi*p.a));
 T_fatigue = p.sf*S_z/p.Xs;
-limits = [T_strength T_fracture T_fatigue];
-names = {'Strength','Fracture','Fatigue'};
+limits = [T_strength T_fracture];
+names = {'Strength','Fracture'};
+if has_fatigue_data
+    limits(end+1) = T_fatigue;
+    names{end+1} = 'Fatigue';
+end
 
 % Minimum torque required to achieve target deflection
 T_deflection_min = 3*p.E*I_z*p.delta_min/p.L^2;
@@ -72,18 +78,22 @@ fprintf('Area = %.6f in^2\nMoment of inertia = %.6f in^4\n',A,I_z);
 fprintf('Load point deflection = %.4f in\n',delta);
 fprintf('Max normal stress = %.3f ksi\nMax transverse shear = %.3f ksi\n',sigma_max/1000,tau_max/1000);
 fprintf('K_I = %.3f ksi sqrt(in); a/h = %.4f; F = %.3f\n',KI/1000,alpha,p.F);
-if ~isnan(p.delta_min), reportCheck('Minimum deflection',delta,p.delta_min,delta>=p.delta_min); 
+if ~isnan(p.delta_min), reportCheck('Minimum deflection',delta,p.delta_min,delta>=p.delta_min);
 end
 
 fprintf('\nSafety factor results (actual / required)\n');
 reportCheck('Strength',X_actual,p.X0,X_actual>=p.X0);
 reportCheck('Fracture',X_k_actual,p.XK,X_k_actual>=p.XK);
-reportCheck('Fatigue',X_s_actual,p.Xs,X_s_actual>=p.Xs);
-fprintf('Fatigue basis: %.0e cycles, R=-1, Sf = %.3f ksi\n',p.N,p.sf/1000);
+if has_fatigue_data
+    reportCheck('Fatigue',X_s_actual,p.Xs,X_s_actual>=p.Xs);
+    fprintf('Fatigue basis: %.0e cycles, R=-1, Sf = %.3f ksi\n',p.N,p.sf/1000);
+else
+    fprintf('Fatigue: PENDING Granta strength at %.0e cycles, R=-1\n',p.N);
+end
 
 fprintf('\nAllowable torque by criterion\n');
 for k=1:numel(limits), fprintf('%s = %.3f lbf-in\n',names{k},limits(k)); end
-fprintf('Governing allowable torque = %.3f lbf-in (%s)\n',T_allow,names{idx});
+fprintf('Lowest evaluated torque limit = %.3f lbf-in (%s)\n',T_allow,names{idx});
 
 fprintf('\nDeflection requirement\n');
 if ~isnan(p.delta_min)
@@ -91,18 +101,19 @@ if ~isnan(p.delta_min)
     fprintf('Minimum required deflection = %.3f in\n',p.delta_min);
     fprintf('Minimum torque to achieve deflection = %.3f lbf-in\n',T_deflection_min);
     if T_deflection_min <= T_allow
-        fprintf('Target deflection achievable within safety limits: YES\n');
+        fprintf('Target deflection achievable within evaluated limits: YES\n');
     else
-        fprintf('Target deflection achievable within safety limits: NO\n');
+        fprintf('Target deflection achievable within evaluated limits: NO\n');
     end
 end
 
 fprintf('\nOverall design evaluation\n');
 design_pass = (isnan(p.delta_min) || delta >= p.delta_min) && ...
               X_actual >= p.X0 && ...
-              X_k_actual >= p.XK && ...
-              X_s_actual >= p.Xs;
-if design_pass
+              X_k_actual >= p.XK;
+if ~has_fatigue_data && design_pass
+    fprintf('Overall mechanical design: PENDING fatigue input\n');
+elseif design_pass && X_s_actual >= p.Xs
     fprintf('Overall mechanical design: PASS\n');
 else
     fprintf('Overall mechanical design: FAIL\n');
@@ -119,7 +130,10 @@ if p.make_plots
     nexttile; plot(x,sigma_b/1000,'LineWidth',1.8); hold on;
     yline(p.su/p.X0/1000,'--','Strength limit');
     yline(p.KIC/(p.XK*p.F*sqrt(pi*p.a))/1000,'--','Fracture limit');
-    yline(p.sf/p.Xs/1000,'--','Fatigue limit'); grid on;
+    if has_fatigue_data
+        yline(p.sf/p.Xs/1000,'--','Fatigue limit');
+    end
+    grid on;
     xlabel('Distance from drive [in]'); ylabel('Bending stress [ksi]');
     nexttile; plot(x,v,'LineWidth',1.8); hold on; grid on;
     if ~isnan(p.delta_min), yline(p.delta_min,'--','Minimum tip deflection'); end
